@@ -1,0 +1,32 @@
+# ----------------------------------------
+# PowerShell Script to push any project to GitHub
+# Usage: edit $repoURL and $commitMessage, then run in your project folder
+# ----------------------------------------
+
+# ====== CONFIG ======
+$repoURL = "https://github.com/yourusername/music_library_app.git"  # <-- CHANGE this
+$commitMessage = "Initial commit - add all project files"        # <-- CHANGE if needed
+# ===================
+
+# 1. Initialize Git (won't break if already initialized)
+git init
+
+# 2. Add all files
+git add .
+
+# 3. Commit changes
+git commit -m "$commitMessage"
+
+# 4. Ensure main branch
+git branch -M main
+
+# 5. Remove existing origin if exists
+git remote remove origin 2>$null
+
+# 6. Add GitHub remote
+git remote add origin $repoURL
+
+# 7. Push to GitHub
+git push -u origin main
+
+Write-Host "`n✅ All done! Your project should now be on GitHub."
